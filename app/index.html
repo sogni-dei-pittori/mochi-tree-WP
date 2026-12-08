@@ -1569,6 +1569,25 @@
       }
     }
   
+    /* 一键隐藏所有控件 */
+    .ui-hide-btn .eye-closed { display: none; }
+    body.ui-focus-mode .ui-hide-btn .eye-open { display: none; }
+    body.ui-focus-mode .ui-hide-btn .eye-closed { display: block; }
+    body.ui-focus-mode .ui-hide-btn { color: #f8ce46; }
+
+    body.ui-focus-mode #installationIsland,
+    body.ui-focus-mode #dispenserDock,
+    body.ui-focus-mode #spatialControlDock,
+    body.ui-focus-mode #treeModeDock,
+    body.ui-focus-mode #couturePaletteDock,
+    body.ui-focus-mode #editorialPlaque,
+    body.ui-focus-mode #hearthActiveBar,
+    body.ui-focus-mode #spatialToast,
+    body.ui-focus-mode #appleHudTooltip,
+    body.ui-focus-mode #topRightIcons > :not(#uiHideToggle) { display: none !important; }
+
+    body.ui-focus-mode #topRightIcons { opacity: 1 !important; }
+
     /* 三态切换坞 */
     #treeModeDock {
       position: fixed;
@@ -1832,11 +1851,7 @@
       </svg>
     </button>
 
-    <a class="glass-glyph-btn star-btn" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer" data-tip="点个 Star · Star on GitHub" aria-label="Star MochiTree on GitHub">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6z"/>
-      </svg>
-    </a>
+    <button type="button" id="uiHideToggle" class="glass-glyph-btn ui-hide-btn" data-tip="隐藏所有控件 · Focus" aria-label="隐藏所有控件" aria-pressed="false">,    <svg class="eye-open" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>,    <svg class="eye-closed" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="20" x2="20" y2="4"/></svg>,    </button>
   </div>
 
   <!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
@@ -3759,7 +3774,14 @@
           total += ctx.measureText(part.t).width;
         });
 
-        let x = (W - total) / 2;
+        const fitW = Math.max(260, Math.ceil(total + 96));
+        cv.width = fitW;
+        cv.height = H;
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = mainColor;
+        ctx.shadowBlur = 26;
+
+        let x = (fitW - total) / 2;
         parts.forEach(function (part) {
           if (part.up === undefined) {
             ctx.font = MATH_FONT;
@@ -3793,8 +3815,8 @@
           depthWrite: false,
           blending: THREE.AdditiveBlending
         }));
-        const sh = 0.72;
-        sp.scale.set(sh * 1024 / 220, sh, 1);
+        const sh = 0.62;
+        sp.scale.set(sh * cv.width / cv.height, sh, 1);
         sp.userData.formula = { text: text, colors: palette, index: idx };
         return sp;
       }
@@ -3818,13 +3840,18 @@
         'P(A∩B) = P(A)P(B|A)'
       ];
 
+      function mathHash(n) {
+        const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
       function formulaModeSlot(i, n, mode) {
         const span = Math.max(1, n - 1);
         const t = i / span;
-        const a = i * 2.399963 + 0.6;
+        const a = mathHash(i * 3.17 + 1) * Math.PI * 2;
 
         if (mode === 'heart') {
-          const ang = i * 2.399963 + 0.4;
+          const ang = mathHash(i * 2.9 + 3) * Math.PI * 2;
           const hx = 16 * Math.pow(Math.sin(ang), 3) * 0.26;
           const hy = (13 * Math.cos(ang) - 5 * Math.cos(2 * ang) - 2 * Math.cos(3 * ang) - Math.cos(4 * ang)) * 0.26;
           return new THREE.Vector3(hx, 4.1 + hy, Math.sin(i * 1.7) * 0.9);
@@ -3844,14 +3871,17 @@
         }
 
         if (mode === 'vortex') {
-          const ang = i * 2.399963;
+          const ang = mathHash(i * 4.3 + 7) * Math.PI * 2;
           const rr = i % 2 === 0 ? 3.0 : 3.9;
           return new THREE.Vector3(Math.cos(ang) * rr, 3.6 + Math.sin(ang) * 0.9, Math.sin(ang) * rr);
         }
 
-        const hNorm = 0.10 + ((i * 0.6180339887) % 1) * 0.78;
-        const r = TREE_BASE_RADIUS * Math.pow(1 - hNorm, 0.88) + 0.74;
-        return new THREE.Vector3(Math.cos(a) * r, TREE_BASE_Y + hNorm * TREE_HEIGHT, Math.sin(a) * r);
+        const band = i % 8;
+        const pair = Math.floor(i / 8);
+        const ta = a + pair * Math.PI;
+        const hNorm = 0.10 + ((band + mathHash(i * 3.3 + 5)) / 8) * 0.78;
+        const r = TREE_BASE_RADIUS * Math.pow(1 - hNorm, 0.88) + 0.95 + mathHash(i * 7.7 + 2) * 0.25;
+        return new THREE.Vector3(Math.cos(ta) * r, TREE_BASE_Y + hNorm * TREE_HEIGHT, Math.sin(ta) * r);
       }
 
       const mathSprites = [];
@@ -6412,6 +6442,27 @@
       } catch (e) {}
       if (['mochi', 'math', 'empty'].indexOf(initialTreeMode) === -1) { initialTreeMode = 'mochi'; }
       setTreeMode(initialTreeMode, true);
+
+      const uiHideToggle = document.getElementById('uiHideToggle');
+      if (uiHideToggle) {
+        const setFocusMode = function (on) {
+          document.body.classList.toggle('ui-focus-mode', on);
+          uiHideToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+          const label = on ? '显示所有控件' : '隐藏所有控件';
+          uiHideToggle.setAttribute('aria-label', label);
+          uiHideToggle.setAttribute('data-tip', label);
+        };
+        uiHideToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          wakeUI();
+          setFocusMode(!document.body.classList.contains('ui-focus-mode'));
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && document.body.classList.contains('ui-focus-mode')) {
+            setFocusMode(false);
+          }
+        });
+      }
 
       animate();
       setTimeout(pulseAura, 350);
