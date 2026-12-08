@@ -3,7 +3,7 @@
  * Plugin Name: MochiTree — 3D 麻薯树装置
  * Plugin URI:  https://github.com/xjsbx8/mochi-tree
  * Description: 把 MochiTree 单文件 3D 装置艺术页以插件方式部署到 WordPress。使用短代码 [mochi_tree] 嵌入任意页面，或在页面属性中选择「MochiTree 全屏」模板获得无主题页头页脚的沉浸页面。three.js、MediaPipe Hands 与 canvas-confetti 均已本地化到插件内，运行时不依赖外部 CDN。
- * Version:     1.0.0
+ * Version:     1.2.3
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author:      xjsbx8
@@ -18,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'MOCHI_TREE_VERSION' ) ) {
-	define( 'MOCHI_TREE_VERSION', '1.0.0' );
+	define( 'MOCHI_TREE_VERSION', '1.2.3' );
 	define( 'MOCHI_TREE_FILE', __FILE__ );
 	define( 'MOCHI_TREE_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'MOCHI_TREE_URL', plugin_dir_url( __FILE__ ) );

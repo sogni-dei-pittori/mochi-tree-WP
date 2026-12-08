@@ -4,7 +4,7 @@ Tags: 3d, threejs, mediapipe, art, shortcode, page-template
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.2.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
