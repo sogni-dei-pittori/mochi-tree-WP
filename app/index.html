@@ -141,7 +141,8 @@
     #spatialControlDock,
     #couturePaletteDock,
     #hearthPartyHud,
-    #editorialPlaque {
+    #editorialPlaque,
+    #treeModeDock {
       transition: opacity 0.85s var(--ease-silk), transform 0.62s var(--ease-spring), box-shadow 0.45s var(--ease-apple);
     }
 
@@ -151,7 +152,8 @@
     body.zen-idle #spatialControlDock:not(:hover),
     body.zen-idle #couturePaletteDock:not(:hover),
     body.zen-idle #hearthPartyHud:not(:hover),
-    body.zen-idle #editorialPlaque:not(:hover) {
+    body.zen-idle #editorialPlaque:not(:hover),
+    body.zen-idle #treeModeDock:not(:hover) {
       opacity: 0.32;
     }
 
@@ -1618,8 +1620,24 @@
     }
 
     @media (max-width: 620px) {
-      #treeModeDock { bottom: 76px; right: 10px; }
-      #treeModeDock button { padding: 8px 11px; font-size: 10.5px; }
+      #treeModeDock { bottom: 72px; right: 8px; padding: 4px; max-width: calc(100vw - 16px); }
+      #treeModeDock button { padding: 8px 10px; font-size: 10px; letter-spacing: 0.04em; }
+
+      #spatialControlDock {
+        bottom: 8px;
+        padding: 4px 6px;
+        gap: 2px;
+        max-width: calc(100vw - 12px);
+      }
+
+      #spatialControlDock .dock-group { gap: 1px; }
+      #spatialControlDock .spatial-mode-btn { width: 28px; height: 28px; }
+      #spatialControlDock .glaze-pebble { width: 17px; height: 17px; }
+      #spatialControlDock .cam-lens-btn { width: 12px; height: 12px; }
+      #spatialControlDock .dock-divider { margin: 0 1px; height: 16px; }
+
+      /* 手机上收起左下角的展签，把底部让给控件 */
+      #editorialPlaque { display: none !important; }
     }
 
     /* 麻薯专属控件按模式显隐 */
