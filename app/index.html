@@ -1570,10 +1570,12 @@
     }
   
     /* 一键隐藏所有控件 */
-    .ui-hide-btn .eye-closed { display: none; }
-    body.ui-focus-mode .ui-hide-btn .eye-open { display: none; }
-    body.ui-focus-mode .ui-hide-btn .eye-closed { display: block; }
-    body.ui-focus-mode .ui-hide-btn { color: #f8ce46; }
+    body.ui-focus-mode .ui-hide-btn {
+      color: #171410;
+      background: var(--gold-grad);
+      border-color: transparent;
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
 
     body.ui-focus-mode #installationIsland,
     body.ui-focus-mode #dispenserDock,
@@ -1851,7 +1853,9 @@
       </svg>
     </button>
 
-    <button type="button" id="uiHideToggle" class="glass-glyph-btn ui-hide-btn" data-tip="隐藏所有控件 · Focus" aria-label="隐藏所有控件" aria-pressed="false">,    <svg class="eye-open" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>,    <svg class="eye-closed" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="20" x2="20" y2="4"/></svg>,    </button>
+        <button type="button" id="uiHideToggle" class="glass-glyph-btn ui-hide-btn" data-tip="隐藏所有控件 · Focus" aria-label="隐藏所有控件" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg>
+    </button>
   </div>
 
   <!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
@@ -3880,7 +3884,7 @@
         const pair = Math.floor(i / 8);
         const ta = a + pair * Math.PI;
         const hNorm = 0.10 + ((band + mathHash(i * 3.3 + 5)) / 8) * 0.78;
-        const r = TREE_BASE_RADIUS * Math.pow(1 - hNorm, 0.88) + 0.95 + mathHash(i * 7.7 + 2) * 0.25;
+        const r = TREE_BASE_RADIUS * Math.pow(1 - hNorm, 0.88) + 0.52 + mathHash(i * 7.7 + 2) * 0.16;
         return new THREE.Vector3(Math.cos(ta) * r, TREE_BASE_Y + hNorm * TREE_HEIGHT, Math.sin(ta) * r);
       }
 
@@ -6447,6 +6451,7 @@
       if (uiHideToggle) {
         const setFocusMode = function (on) {
           document.body.classList.toggle('ui-focus-mode', on);
+          uiHideToggle.classList.toggle('is-on', on);
           uiHideToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
           const label = on ? '显示所有控件' : '隐藏所有控件';
           uiHideToggle.setAttribute('aria-label', label);
