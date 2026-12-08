@@ -3806,7 +3806,7 @@
         const a = i * 2.399963 + 0.6;
 
         if (mode === 'heart') {
-          const ang = (i / Math.max(1, n)) * Math.PI * 2;
+          const ang = i * 2.399963 + 0.4;
           const hx = 16 * Math.pow(Math.sin(ang), 3) * 0.26;
           const hy = (13 * Math.cos(ang) - 5 * Math.cos(2 * ang) - 2 * Math.cos(3 * ang) - Math.cos(4 * ang)) * 0.26;
           return new THREE.Vector3(hx, 4.1 + hy, Math.sin(i * 1.7) * 0.9);
@@ -3819,18 +3819,19 @@
         }
 
         if (mode === 'nebula') {
-          const phi = Math.acos(1 - 2 * ((i + 0.5) / Math.max(1, n)));
+          const u = ((i * 0.6180339887) % 1) * 0.92 + 0.04;
+          const phi = Math.acos(1 - 2 * u);
           const rr = 3.4;
           return new THREE.Vector3(rr * Math.sin(phi) * Math.cos(a), 4.1 + rr * Math.cos(phi) * 0.72, rr * Math.sin(phi) * Math.sin(a));
         }
 
         if (mode === 'vortex') {
-          const ang = (i / Math.max(1, n)) * Math.PI * 2;
+          const ang = i * 2.399963;
           const rr = i % 2 === 0 ? 3.0 : 3.9;
           return new THREE.Vector3(Math.cos(ang) * rr, 3.6 + Math.sin(ang) * 0.9, Math.sin(ang) * rr);
         }
 
-        const hNorm = 0.10 + t * 0.78;
+        const hNorm = 0.10 + ((i * 0.6180339887) % 1) * 0.78;
         const r = TREE_BASE_RADIUS * Math.pow(1 - hNorm, 0.88) + 0.74;
         return new THREE.Vector3(Math.cos(a) * r, TREE_BASE_Y + hNorm * TREE_HEIGHT, Math.sin(a) * r);
       }
